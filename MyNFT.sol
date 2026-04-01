@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-// Thêm import Enumerable này vào
 import "@openzeppelin/contracts/token/ERC721/extensions/ERC721Enumerable.sol";
 import "@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol";
 import "@openzeppelin/contracts/access/Ownable.sol";
@@ -15,8 +14,6 @@ contract MyNFT is ERC721Enumerable, ERC721URIStorage, Ownable {
 
     constructor() ERC721("MyNFTCollection", "MNC") Ownable(msg.sender) {}
 
-    // Tôi giữ nguyên logic của ông, nhưng lưu ý: 
-    // Nếu ông muốn NGƯỜI DÙNG tự mint được thì phải XÓA "onlyOwner" ở đây nhé.
     function safeMint(address to, string memory uri) public payable {
         // kiểm tra phí
         require(msg.value >= mintFee, "Not enough ETH");
@@ -31,8 +28,7 @@ contract MyNFT is ERC721Enumerable, ERC721URIStorage, Ownable {
         _setTokenURI(tokenId, uri);
     }
 
-    // --- CÁC HÀM OVERRIDE BẮT BUỘC (Copy y hệt đoạn này) ---
-    // Do kế thừa từ nhiều class có hàm trùng tên nên Solidity bắt buộc phải override lại
+    // --- CÁC HÀM OVERRIDE BẮT BUỘC---
 
     function _update(address to, uint256 tokenId, address auth)
         internal

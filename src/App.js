@@ -1,5 +1,5 @@
 // src/App.js
-import { useState, useEffect } from 'react'; // Thêm useEffect
+import { useState, useEffect } from 'react'; 
 import { ethers } from 'ethers';
 import MyNFT_ABI from './utils/MyNFT.json';
 import './App.css';
